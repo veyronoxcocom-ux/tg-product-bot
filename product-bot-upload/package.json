@@ -1,0 +1,37 @@
+{
+  "name": "product-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "dev": "tsx watch --env-file=.env src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test --test-concurrency=1 test/*.test.ts",
+    "check": "node dist/cli/check.js",
+    "migrate": "node dist/cli/migrate.js",
+    "backup": "node dist/cli/backup.js",
+    "restore": "node dist/cli/restore.js"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.4.3",
+    "@fastify/rate-limit": "^11.3.1",
+    "aws4fetch": "^1.0.20",
+    "fastify": "^5.12.10",
+    "grammy": "^1.48.0",
+    "pg": "^8.23.1",
+    "pino": "^10.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
+    "embedded-postgres": "^17.12.0-beta.19",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}

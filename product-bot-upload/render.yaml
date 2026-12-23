@@ -1,0 +1,27 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: product-bot
+    runtime: node
+    # Close to the database. The region cannot be changed later. Supabase in Ireland: frankfurt. In Singapore: singapore.
+    region: frankfurt
+    # Always on. For a free trial write "free": it then sleeps after 15 quiet minutes and takes about a minute to wake.
+    plan: 0.5c-512mb
+    # One copy only: the parts of a photo album are put together in memory.
+    numInstances: 1
+    buildCommand: npm ci --include=dev && npm run build && npm prune --omit=dev
+    startCommand: node dist/index.js
+    healthCheckPath: /health
+    envVars:
+      - { key: NODE_VERSION, value: "22" }
+      - { key: NODE_ENV, value: production }
+      - { key: API_ADMIN_KEY, generateValue: true }
+      - { key: API_READ_KEY, generateValue: true }
+      # Render asks for these when you create the Blueprint.
+      - { key: TELEGRAM_BOT_TOKEN, sync: false }
+      - { key: TELEGRAM_ALLOWED_USER_IDS, sync: false }
+      - { key: DATABASE_URL, sync: false }
+      - { key: SUPABASE_URL, sync: false }
+      - { key: SUPABASE_SECRET_KEY, sync: false }
+      - { key: S3_BUCKET, value: products }
+      - { key: BACKUP_S3_BUCKET, value: backups }
